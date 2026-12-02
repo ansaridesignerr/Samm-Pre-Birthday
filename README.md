@@ -5,6 +5,7 @@ A static birthday website (plain HTML, CSS and JavaScript). No install, no build
 ## Files
 - `index.html` - the whole website
 - `public/images/` - the five cat stickers (webp)
+- `public/audio/song.mp3` - the background song (starts after the curtains open; the ♪ button mutes it)
 - `package.json`, `vite.config.js`, `vercel.json` - Vite build setup for Vercel
 
 ## Deploy online (GitHub + Vercel, nothing to install)

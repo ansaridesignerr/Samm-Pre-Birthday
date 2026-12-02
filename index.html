@@ -200,7 +200,7 @@ body{background-image:url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.or
   <button class="btn" id="lb">Open Your Letter ♡</button>
   <div class="ov" id="ov"><div class="lt" id="lt"><div class="paper">
 <p>Dear Samm,</p>
-<p>Happy Almost Birthday To A Very Gorgeous Woman! ♡</p>
+<p>Happy almost birthday, my favourite cutie! ♡</p>
 <p>It’s honestly crazy how one year ago, we were just two people who happened to connect through social media. Neither of us probably knew that this random connection would turn into something this meaningful.</p>
 <p>We haven’t even met in real life yet, but somehow you’ve become one of the closest people in my life.</p>
 <p>You’re someone I can talk to about almost everything. Someone I can share my random thoughts, my happiest moments, my worries, and even the things I’ve never really told anyone else.</p>
@@ -213,7 +213,7 @@ body{background-image:url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.or
 <p>Thank you for being you, Samm.</p>
 <p>Keep smiling, keep shining, and never forget how special you are.</p>
 <p>With lots of love and birthday excitement,</p>
-<p>Faizan Ansari..♡</p>
+<p>Your favourite person ♡</p>
   </div></div><button class="btn" id="cl">Close ♡</button></div>
 </section>
 
@@ -254,6 +254,7 @@ function cake(){var c='';[78,100,122].forEach(function(x){c+='<rect x="'+(x-3)+'
 function bunt(){var s='<svg viewBox="0 0 400 60" preserveAspectRatio="none" width="100%" height="60"><path d="M0 6Q200 40 400 6" stroke="#6fa8cf" fill="none" stroke-width="2"/>',cs=['#86CCF5','#fff','#4B9FD8'];
  for(var i=0;i<14;i++){var x=12+i*28,y=6+Math.sin(i/13*Math.PI)*17;s+='<path d="M'+x+' '+y+'l24 0-12 24z" fill="'+cs[i%3]+'" stroke="#4B9FD8" stroke-width="1"/>'}return s+'</svg>'}
 var bowS='<svg viewBox="0 0 100 70"><path d="M50 35 10 8Q-2 35 10 62Z" fill="#fff" stroke="#4B9FD8" stroke-width="3"/><path d="M50 35 90 8Q102 35 90 62Z" fill="#fff" stroke="#4B9FD8" stroke-width="3"/><circle cx="50" cy="35" r="11" fill="#4B9FD8"/></svg>';
+var SONG='audio/song.mp3';
 var IM={heart:'images/heart.webp',tongue:'images/tongue.webp',shy:'images/shy.webp',hat:'images/hat.webp',bday:'images/bday.webp'};
 function cat(n){return '<img src="'+IM[n]+'" alt="" decoding="async">'}
 function chara2(k){
@@ -293,7 +294,8 @@ function nt(f,t,d,v){var o=ac.createOscillator(),g=ac.createGain();o.type='trian
 function tick(){var t=ac.currentTime+.05,k=st%16;nt(mel[k],t,.9,.09);if(bs[k])nt(bs[k],t,1.2,.1);st++}
 var ON='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>',OFF='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4zM22 9l-6 6M16 9l6 6"/></svg>';
 mb.innerHTML=OFF;
-function music(v){try{if(v){ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();tm=setInterval(tick,340);on=true;mb.innerHTML=ON}else{clearInterval(tm);on=false;mb.innerHTML=OFF}}catch(e){on=false;mb.innerHTML=OFF}}
+var au=new Audio(SONG);au.loop=true;au.volume=.6;au.preload='auto';
+function music(v){if(v){var pr=au.play();on=true;mb.innerHTML=ON;if(pr&&pr.catch)pr.catch(function(){on=false;mb.innerHTML=OFF})}else{au.pause();on=false;mb.innerHTML=OFF}}
 mb.onclick=function(){music(!on)};
 $('open').onclick=function(){$('intro').classList.add('open');burst(innerWidth/2,innerHeight/2,60);setTimeout(function(){burst(innerWidth/3,innerHeight/2,30);burst(innerWidth*2/3,innerHeight/2,30)},400);music(true);
  var h=$('hero');h.querySelectorAll('.duo>div').forEach(function(d,k){d.animate([{transform:'translateY(120px) scale(.4)',opacity:0},{transform:'none',opacity:1}],{duration:900,delay:900+k*200,easing:'cubic-bezier(.3,1.6,.5,1)',fill:'backwards'})})};
